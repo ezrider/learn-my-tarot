@@ -1,14 +1,17 @@
 <script lang="ts">
   import { onMount } from 'svelte'
   import MapGrid from '../components/MapGrid.svelte'
-  import { listCardNotes, sessionCounts } from '../db/repo'
+  import { inProgressSession, listCardNotes, sessionCounts } from '../db/repo'
+  import type { Session } from '../db/types'
   import { navigate } from '../lib/router'
 
   let counts = $state(new Map<number, number>())
   let beats = $state(new Set<number>())
+  let open = $state<Session | null>(null)
 
   onMount(async () => {
     counts = await sessionCounts()
+    open = (await inProgressSession()) ?? null
     beats = new Set((await listCardNotes()).filter((n) => n.beat.trim()).map((n) => n.cardId))
   })
 </script>
@@ -20,6 +23,10 @@
   </p>
 </header>
 
+{#if open}
+  <p class="resume panel"><a href="#/session/{open.id}">Resume your writing session →</a></p>
+{/if}
+
 <MapGrid onSelect={(id) => navigate(`/card/${id}`)}>
   {#snippet badge(card)}
     {#if counts.get(card.id)}
@@ -30,6 +37,7 @@
 </MapGrid>
 
 <style>
+  .resume { max-width: 1100px; margin: 0 auto 1rem; }
   .count {
     display: inline-block;
     min-width: 1.3rem;

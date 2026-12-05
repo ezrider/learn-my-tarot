@@ -25,3 +25,11 @@ test('clicking a card opens its page', async () => {
   await userEvent.click(screen.getByRole('button', { name: /Justice/ }))
   expect(location.hash).toBe('#/card/8')
 })
+
+test('offers to resume an unfinished writing session', async () => {
+  const { newSession } = await import('../../src/db/repo')
+  const s = await newSession(2, 'poetry', 'poetry-1')
+  render(Home)
+  const link = await screen.findByRole('link', { name: /Resume your writing session/ })
+  expect(link).toHaveAttribute('href', `#/session/${s.id}`)
+})

@@ -5,6 +5,7 @@
   import Glossary from './routes/Glossary.svelte'
   import Home from './routes/Home.svelte'
   import Recall from './routes/Recall.svelte'
+  import Session from './routes/Session.svelte'
   import Triads from './routes/Triads.svelte'
   import Walk from './routes/Walk.svelte'
 
@@ -40,6 +41,8 @@
       <Recall />
     {:else if $route.name === 'glossary'}
       <Glossary focus={$route.params.id} />
+    {:else if $route.name === 'session'}
+      <Session id={$route.params.id} />
     {:else}
       <Home />
     {/if}

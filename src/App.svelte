@@ -4,7 +4,9 @@
   import CardPage from './routes/CardPage.svelte'
   import Glossary from './routes/Glossary.svelte'
   import Home from './routes/Home.svelte'
+  import Journal from './routes/Journal.svelte'
   import Recall from './routes/Recall.svelte'
+  import Seeds from './routes/Seeds.svelte'
   import Session from './routes/Session.svelte'
   import Triads from './routes/Triads.svelte'
   import Walk from './routes/Walk.svelte'
@@ -43,6 +45,10 @@
       <Glossary focus={$route.params.id} />
     {:else if $route.name === 'session'}
       <Session id={$route.params.id} />
+    {:else if $route.name === 'journal'}
+      <Journal />
+    {:else if $route.name === 'seeds'}
+      <Seeds />
     {:else}
       <Home />
     {/if}

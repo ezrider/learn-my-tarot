@@ -2,6 +2,7 @@
   import { route } from './lib/router'
   import BuildGrid from './routes/BuildGrid.svelte'
   import CardPage from './routes/CardPage.svelte'
+  import Glossary from './routes/Glossary.svelte'
   import Home from './routes/Home.svelte'
   import Recall from './routes/Recall.svelte'
   import Triads from './routes/Triads.svelte'
@@ -37,6 +38,8 @@
       <Triads />
     {:else if $route.name === 'recall'}
       <Recall />
+    {:else if $route.name === 'glossary'}
+      <Glossary focus={$route.params.id} />
     {:else}
       <Home />
     {/if}

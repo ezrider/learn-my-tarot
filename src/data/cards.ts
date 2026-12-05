@@ -1,3 +1,5 @@
+import { ARCHETYPES } from './archetypes'
+
 export type Row = 1 | 2 | 3
 
 export interface Card {
@@ -50,6 +52,6 @@ export const CARDS: Card[] = RAW.map(([roman, nameFr, nameEn, page], id) => ({
   column: id === 0 ? null : ((id - 1) % 7) + 1,
   image: `${base}cards/${String(id).padStart(2, '0')}.webp`,
   page,
-  archetype: '',
-  conceptIds: [],
+  archetype: ARCHETYPES[id].text,
+  conceptIds: ARCHETYPES[id].concepts,
 }))

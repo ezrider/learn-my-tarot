@@ -19,3 +19,8 @@ test('navigate sets the hash', () => {
   navigate('/journal')
   expect(location.hash).toBe('#/journal')
 })
+
+test('glossary can point at a concept', () => {
+  expect(parseHash('#/glossary/shadow')).toEqual({ name: 'glossary', params: { id: 'shadow' } })
+  expect(parseHash('#/glossary')).toEqual({ name: 'glossary', params: {} })
+})

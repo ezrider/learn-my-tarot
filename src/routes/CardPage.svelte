@@ -56,7 +56,7 @@
     {#if concepts.length}
       <p class="concepts">
         Jungian ideas:
-        {#each concepts as c, i (c.id)}<a href="#/glossary#{c.id}">{c.name}</a>{i < concepts.length - 1 ? ', ' : ''}{/each}
+        {#each concepts as c, i (c.id)}<a href="#/glossary/{c.id}">{c.name}</a>{i < concepts.length - 1 ? ', ' : ''}{/each}
       </p>
     {/if}
 

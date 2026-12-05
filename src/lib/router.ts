@@ -18,7 +18,7 @@ const PATTERNS: [RegExp, RouteName, string[]][] = [
   [/^\/session(?:\/([\w-]+))?$/, 'session', ['id']],
   [/^\/journal$/, 'journal', []],
   [/^\/seeds$/, 'seeds', []],
-  [/^\/glossary$/, 'glossary', []],
+  [/^\/glossary(?:\/([\w-]+))?$/, 'glossary', ['id']],
   [/^\/settings$/, 'settings', []],
 ]
 

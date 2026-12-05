@@ -1,3 +1,31 @@
+<script lang="ts">
+  import { route } from './lib/router'
+  import Home from './routes/Home.svelte'
+
+  const NAV: [string, string, string[]][] = [
+    ['#/', 'Map', ['home', 'card']],
+    ['#/study/build', 'Study', ['build', 'walk', 'triads', 'recall']],
+    ['#/session', 'Write', ['session']],
+    ['#/journal', 'Journal', ['journal']],
+    ['#/seeds', 'Seeds', ['seeds']],
+    ['#/glossary', 'Glossary', ['glossary']],
+    ['#/settings', 'Settings', ['settings']],
+  ]
+</script>
+
+<nav class="topnav" aria-label="Main">
+  <span class="brand">Jungian Tarot</span>
+  {#each NAV as [href, text, names] (href)}
+    <a {href} aria-current={names.includes($route.name) ? 'page' : undefined}>{text}</a>
+  {/each}
+</nav>
+
 <main>
-  <h1>Map of the Journey</h1>
+  {#key $route.name + ($route.params.id ?? '')}
+    {#if $route.name === 'home'}
+      <Home />
+    {:else}
+      <Home />
+    {/if}
+  {/key}
 </main>

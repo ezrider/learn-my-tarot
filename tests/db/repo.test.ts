@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, test, vi } from 'vitest'
-import { db } from '../../src/db/db'
+import { resetDb } from '../helpers'
 import {
   addSeed, getCardNotes, getMeta, getSession, getTriadNotes, inProgressSession, listSeeds,
   listSessions, newSession, saveCardNotes, saveSession, saveTriadNotes, sessionCounts, setMeta,
@@ -7,8 +7,7 @@ import {
 } from '../../src/db/repo'
 
 beforeEach(async () => {
-  await db.delete()
-  await db.open()
+  await resetDb()
 })
 
 describe('sessions', () => {

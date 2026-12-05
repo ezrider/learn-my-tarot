@@ -1,5 +1,6 @@
 <script lang="ts">
   import { route } from './lib/router'
+  import BuildGrid from './routes/BuildGrid.svelte'
   import CardPage from './routes/CardPage.svelte'
   import Home from './routes/Home.svelte'
 
@@ -25,6 +26,8 @@
   {#key $route.name + ($route.params.id ?? '')}
     {#if $route.name === 'card'}
       <CardPage id={Number($route.params.id)} />
+    {:else if $route.name === 'build'}
+      <BuildGrid />
     {:else}
       <Home />
     {/if}

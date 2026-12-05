@@ -8,6 +8,7 @@
   import Recall from './routes/Recall.svelte'
   import Seeds from './routes/Seeds.svelte'
   import Session from './routes/Session.svelte'
+  import Settings from './routes/Settings.svelte'
   import Triads from './routes/Triads.svelte'
   import Walk from './routes/Walk.svelte'
 
@@ -49,6 +50,8 @@
       <Journal />
     {:else if $route.name === 'seeds'}
       <Seeds />
+    {:else if $route.name === 'settings'}
+      <Settings />
     {:else}
       <Home />
     {/if}

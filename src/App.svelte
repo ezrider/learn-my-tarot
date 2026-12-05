@@ -1,5 +1,6 @@
 <script lang="ts">
   import { route } from './lib/router'
+  import CardPage from './routes/CardPage.svelte'
   import Home from './routes/Home.svelte'
 
   const NAV: [string, string, string[]][] = [
@@ -22,8 +23,8 @@
 
 <main>
   {#key $route.name + ($route.params.id ?? '')}
-    {#if $route.name === 'home'}
-      <Home />
+    {#if $route.name === 'card'}
+      <CardPage id={Number($route.params.id)} />
     {:else}
       <Home />
     {/if}

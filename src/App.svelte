@@ -3,6 +3,7 @@
   import BuildGrid from './routes/BuildGrid.svelte'
   import CardPage from './routes/CardPage.svelte'
   import Home from './routes/Home.svelte'
+  import Recall from './routes/Recall.svelte'
   import Triads from './routes/Triads.svelte'
   import Walk from './routes/Walk.svelte'
 
@@ -34,6 +35,8 @@
       <Walk />
     {:else if $route.name === 'triads'}
       <Triads />
+    {:else if $route.name === 'recall'}
+      <Recall />
     {:else}
       <Home />
     {/if}

@@ -17,7 +17,7 @@
   }
 
   onMount(async () => {
-    counts = await sessionCounts()
+    counts = await sessionCounts(true)
     open = (await inProgressSession()) ?? null
     remind = await shouldShowReminder()
     beats = new Set((await listCardNotes()).filter((n) => n.beat.trim()).map((n) => n.cardId))

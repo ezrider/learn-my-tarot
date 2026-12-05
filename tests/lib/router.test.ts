@@ -24,3 +24,7 @@ test('glossary can point at a concept', () => {
   expect(parseHash('#/glossary/shadow')).toEqual({ name: 'glossary', params: { id: 'shadow' } })
   expect(parseHash('#/glossary')).toEqual({ name: 'glossary', params: {} })
 })
+
+test('write route carries a chosen card', () => {
+  expect(parseHash('#/write/11')).toEqual({ name: 'session', params: { cardId: '11' } })
+})

@@ -1,3 +1,4 @@
+import { labelsVisible } from '../sessions/flow'
 import { db } from './db'
 import type {
   CardNotes, MetaKey, OwnerPrompt, RecallItem, Seed, Session, Style, TriadNotes,
@@ -38,9 +39,13 @@ export async function inProgressSession(): Promise<Session | undefined> {
   return open.sort((a, b) => b.updatedAt - a.updatedAt)[0]
 }
 
-export async function sessionCounts(): Promise<Map<number, number>> {
+/** Sessions per card. With revealedOnly, sessions not yet past Reveal are left out (they must not hint at the card). */
+export async function sessionCounts(revealedOnly = false): Promise<Map<number, number>> {
   const counts = new Map<number, number>()
-  await db.sessions.each((s) => counts.set(s.cardId, (counts.get(s.cardId) ?? 0) + 1))
+  await db.sessions.each((s) => {
+    if (revealedOnly && !labelsVisible(s.step)) return
+    counts.set(s.cardId, (counts.get(s.cardId) ?? 0) + 1)
+  })
   return counts
 }
 

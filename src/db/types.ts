@@ -16,6 +16,7 @@ export interface Session {
   freewrite: string
   dialogue: DialogueTurn[]
   reflection: string
+  draftSeed?: string
   createdAt: number
   updatedAt: number
 }

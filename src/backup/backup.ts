@@ -48,6 +48,7 @@ export async function exportAll(): Promise<ExportFile> {
 type Check = (v: unknown) => boolean
 const str: Check = (v) => typeof v === 'string'
 const num: Check = (v) => typeof v === 'number' && Number.isFinite(v)
+const opt = (c: Check): Check => (v) => v === undefined || c(v)
 const bool: Check = (v) => typeof v === 'boolean'
 const int = (lo: number, hi: number): Check => (v) => Number.isInteger(v) && (v as number) >= lo && (v as number) <= hi
 const oneOf = (...xs: unknown[]): Check => (v) => xs.includes(v)
@@ -61,7 +62,7 @@ const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'obj
 const SHAPES: Record<keyof ExportFile['data'], Record<string, Check>> = {
   sessions: {
     id: str, cardId, style, promptId: str, step: oneOf(...STEPS), status: oneOf('in-progress', 'complete'),
-    freewrite: str, dialogue: turns, reflection: str, createdAt: num, updatedAt: num,
+    freewrite: str, dialogue: turns, reflection: str, draftSeed: opt(str), createdAt: num, updatedAt: num,
   },
   seeds: { id: str, sessionId: str, cardId, text: str, used: bool, createdAt: num, updatedAt: num },
   cardNotes: { cardId, beat: str, updatedAt: num },

@@ -38,7 +38,7 @@ test('owner can add their own prompt', async () => {
   await expect.poll(async () => (await listOwnerPrompts()).map((p) => [p.style, p.text])).toEqual([
     ['essay', 'What would you never say aloud?'],
   ])
-  expect(screen.getByText('What would you never say aloud?')).toBeInTheDocument()
+  expect(await screen.findByText('What would you never say aloud?')).toBeInTheDocument()
 })
 
 test('home shows the backup reminder after 14 days without export', async () => {

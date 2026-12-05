@@ -3,9 +3,10 @@
   import CardImage from '../components/CardImage.svelte'
   import { getConcept } from '../data/concepts'
   import { getCard, neighbors, ROWS, triad } from '../data/map'
-  import { getCardNotes, listSeeds, listSessions, newSession } from '../db/repo'
+  import { getCardNotes, listSeeds, listSessions } from '../db/repo'
   import type { Seed, Session } from '../db/types'
   import { navigate } from '../lib/router'
+  import { labelsVisible } from '../sessions/flow'
 
   let { id }: { id: number } = $props()
 
@@ -21,13 +22,12 @@
 
   onMount(async () => {
     beat = (await getCardNotes(id))?.beat ?? ''
-    sessions = await listSessions({ cardId: id })
+    sessions = (await listSessions({ cardId: id })).filter((s) => labelsVisible(s.step))
     seeds = (await listSeeds()).filter((s) => s.cardId === id)
   })
 
-  async function startSession() {
-    const s = await newSession(id, 'journal', '')
-    navigate(`/session/${s.id}`)
+  function startSession() {
+    navigate(`/write/${id}`)
   }
 </script>
 

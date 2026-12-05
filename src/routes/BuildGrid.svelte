@@ -3,6 +3,7 @@
   import StudyNav from '../components/StudyNav.svelte'
   import { type Row } from '../data/cards'
   import { getCard, ROWS } from '../data/map'
+  import { dragIntent } from '../grid/gesture'
   import {
     isComplete, newGrid, slotKey, slotsFor, tryPlace, type GridState, type Mode, type Slot,
   } from '../grid/placement'
@@ -70,7 +71,15 @@
 
   function onPointerMove(e: PointerEvent) {
     if (!pending || e.pointerId !== pending.pointerId) return
-    if (!drag && Math.hypot(e.clientX - pending.x0, e.clientY - pending.y0) < 6) return
+    if (!drag) {
+      const intent = dragIntent(e.clientX - pending.x0, e.clientY - pending.y0, e.pointerType)
+      if (intent === 'wait') return
+      if (intent === 'scroll') {
+        ;(e.currentTarget as HTMLElement).releasePointerCapture?.(e.pointerId)
+        pending = null
+        return
+      }
+    }
     drag = { id: pending.id, x: e.clientX, y: e.clientY }
     e.preventDefault()
   }
@@ -251,7 +260,7 @@
     gap: 0.2rem;
     font-size: 0.75rem;
     text-align: center;
-    touch-action: none;
+    touch-action: pan-x;
     border-radius: 8px;
   }
   .tray-card.selected { border-color: var(--accent); transform: translateY(-4px); }

@@ -33,3 +33,12 @@ test('offers to resume an unfinished writing session', async () => {
   const link = await screen.findByRole('link', { name: /Resume your writing session/ })
   expect(link).toHaveAttribute('href', `#/session/${s.id}`)
 })
+
+test('a drawn but unrevealed session does not badge its card', async () => {
+  const { newSession, saveSession } = await import('../../src/db/repo')
+  const s = await newSession(16, 'journal', 'journal-1')
+  await saveSession({ ...s, step: 'freewrite' })
+  const { container } = render(Home)
+  await screen.findByRole('link', { name: /Resume your writing session/ })
+  expect(container.querySelector('.count')).toBeNull()
+})

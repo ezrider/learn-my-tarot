@@ -31,7 +31,7 @@
 </nav>
 
 <main>
-  {#key $route.name + ($route.params.id ?? '')}
+  {#key $route.name + ($route.params.id ?? '') + ($route.params.cardId ?? '')}
     {#if $route.name === 'card'}
       <CardPage id={Number($route.params.id)} />
     {:else if $route.name === 'build'}
@@ -45,7 +45,7 @@
     {:else if $route.name === 'glossary'}
       <Glossary focus={$route.params.id} />
     {:else if $route.name === 'session'}
-      <Session id={$route.params.id} />
+      <Session id={$route.params.id} cardId={$route.params.cardId === undefined ? undefined : Number($route.params.cardId)} />
     {:else if $route.name === 'journal'}
       <Journal />
     {:else if $route.name === 'seeds'}

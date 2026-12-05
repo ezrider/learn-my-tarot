@@ -99,3 +99,27 @@ test('choosing: draw a card and begin goes to the image with a prompt chosen', a
   expect(s?.promptId).toMatch(/^poetry-/)
   expect(location.hash).toBe(`#/session/${s?.id}`)
 })
+
+test('seed draft survives leaving the page', async () => {
+  const id = await sessionAt(17, 'seed')
+  render(Session, { id })
+  await screen.findByTestId('step-seed')
+  await userEvent.type(screen.getByLabelText(/Your seed/), 'half a thought')
+  setVisibility('hidden')
+  await expect.poll(async () => (await getSession(id))?.draftSeed).toBe('half a thought')
+  setVisibility('visible')
+  cleanup()
+  render(Session, { id })
+  await screen.findByTestId('step-seed')
+  expect(screen.getByLabelText(/Your seed/)).toHaveValue('half a thought')
+})
+
+test('writing from a chosen card creates the session only on begin', async () => {
+  render(Session, { cardId: 11 })
+  await userEvent.click(await screen.findByRole('radio', { name: 'Essay' }))
+  expect(await inProgressSession()).toBeUndefined()
+  await userEvent.click(screen.getByRole('button', { name: /Begin with your chosen card/ }))
+  await screen.findByTestId('step-sit')
+  const s = await inProgressSession()
+  expect(s).toMatchObject({ cardId: 11, style: 'essay', step: 'sit' })
+})

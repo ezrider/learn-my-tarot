@@ -14,7 +14,7 @@
   import { navigate } from '../lib/router'
   import { drawCard, labelsVisible, nextStep, pickPrompt, prevStep, STYLES } from '../sessions/flow'
 
-  let { id }: { id?: string } = $props()
+  let { id, cardId }: { id?: string; cardId?: number } = $props()
 
   let loading = $state(true)
   let session = $state<Session | null>(null)
@@ -35,6 +35,7 @@
   let lastSelection = ''
   let seedText = $state('')
 
+  const chosenCard = $derived(session?.step === 'choose' ? session.cardId : (cardId ?? null))
   const step = $derived<SessionStep>(session?.step ?? 'choose')
   const card = $derived(session ? getCard(session.cardId) : null)
   const showLabels = $derived(labelsVisible(step))
@@ -57,7 +58,10 @@
   async function goTo(next: SessionStep) {
     if (!session) return
     if (next === 'dialogue' && session.dialogue.length === 0) session.dialogue = [{ speaker: 'me', text: '' }]
-    if (next === 'seed') seedText = seedText || lastSelection
+    if (next === 'seed') {
+      seedText = seedText || session.draftSeed || lastSelection
+      session.draftSeed = seedText
+    }
     session.step = next
     stopTimer()
     await persist.flush()
@@ -95,6 +99,7 @@
     const text = seedText.trim()
     if (text) await addSeed({ sessionId: session.id, cardId: session.cardId, text, used: false })
     session.status = 'complete'
+    session.draftSeed = undefined
     await goTo('done')
     seeds = (await listSeeds()).filter((s) => s.sessionId === session!.id)
   }
@@ -141,6 +146,7 @@
       if (session?.step === 'dialogue' && session.dialogue.length === 0) {
         session.dialogue = [{ speaker: 'me', text: '' }]
       }
+      if (session?.step === 'seed') seedText = session.draftSeed ?? ''
       if (session?.step === 'done') seeds = (await listSeeds()).filter((s) => s.sessionId === id)
     } else {
       resumable = (await inProgressSession()) ?? null
@@ -175,7 +181,7 @@
       <h1>A writing session</h1>
       <p class="lede">Meet an image before you know its name. Write first; understand later.</p>
 
-      {#if resumable && !session}
+      {#if resumable && !session && chosenCard === null}
         <div class="panel resume">
           <p>You have a session in progress.</p>
           <a class="btn primary" href="#/session/{resumable.id}">Resume it</a>
@@ -189,9 +195,9 @@
         {/each}
       </fieldset>
 
-      {#if session}
+      {#if chosenCard !== null}
         <div class="actions">
-          <button class="primary" onclick={() => begin(session!.cardId)}>Begin with your chosen card</button>
+          <button class="primary" onclick={() => begin(chosenCard!)}>Begin with your chosen card</button>
         </div>
       {:else}
         <div class="actions">
@@ -290,7 +296,16 @@
         </details>
         <label class="seed-field">
           <span>Your seed</span>
-          <input type="text" bind:value={seedText} autocomplete="off" spellcheck="false" />
+          <input
+            type="text"
+            value={seedText}
+            oninput={(e) => {
+              seedText = e.currentTarget.value
+              edit({ draftSeed: seedText })
+            }}
+            autocomplete="off"
+            spellcheck="false"
+          />
         </label>
         <div class="step-nav">
           <button onclick={() => goTo('reveal')}>← Back</button>

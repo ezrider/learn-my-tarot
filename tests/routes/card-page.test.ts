@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/svelte'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, expect, test } from 'vitest'
-import { inProgressSession, saveCardNotes } from '../../src/db/repo'
+import { inProgressSession, listSessions, newSession, saveCardNotes, saveSession } from '../../src/db/repo'
 import CardPage from '../../src/routes/CardPage.svelte'
 import { resetDb } from '../helpers'
 
@@ -34,10 +34,19 @@ test('shows the saved story beat', async () => {
   expect(await screen.findByText('She calms the lion without force')).toBeInTheDocument()
 })
 
-test('start a session with this card', async () => {
+test('start a session with this card opens the writer without creating a record yet', async () => {
   render(CardPage, { id: 11 })
   await userEvent.click(screen.getByRole('button', { name: /Start a writing session/ }))
-  const s = await inProgressSession()
-  expect(s?.cardId).toBe(11)
-  expect(location.hash).toBe(`#/session/${s?.id}`)
+  expect(location.hash).toBe('#/write/11')
+  expect(await inProgressSession()).toBeUndefined()
+  expect(await listSessions()).toHaveLength(0)
+})
+
+test('unrevealed sessions are not listed on the card page', async () => {
+  const s = await newSession(11, 'journal', 'journal-1')
+  await saveSession({ ...s, step: 'dialogue' })
+  render(CardPage, { id: 11 })
+  await screen.findByText(/No story beat yet/)
+  await new Promise((r) => setTimeout(r, 50))
+  expect(screen.queryByText(/in progress/)).toBeNull()
 })

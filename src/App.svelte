@@ -3,6 +3,8 @@
   import BuildGrid from './routes/BuildGrid.svelte'
   import CardPage from './routes/CardPage.svelte'
   import Home from './routes/Home.svelte'
+  import Triads from './routes/Triads.svelte'
+  import Walk from './routes/Walk.svelte'
 
   const NAV: [string, string, string[]][] = [
     ['#/', 'Map', ['home', 'card']],
@@ -28,6 +30,10 @@
       <CardPage id={Number($route.params.id)} />
     {:else if $route.name === 'build'}
       <BuildGrid />
+    {:else if $route.name === 'walk'}
+      <Walk />
+    {:else if $route.name === 'triads'}
+      <Triads />
     {:else}
       <Home />
     {/if}

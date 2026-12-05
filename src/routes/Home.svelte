@@ -45,7 +45,7 @@
   <p class="resume panel"><a href="#/session/{open.id}">Resume your writing session →</a></p>
 {/if}
 
-<MapGrid onSelect={(id) => navigate(`/card/${id}`)}>
+<MapGrid fit onSelect={(id) => navigate(`/card/${id}`)}>
   {#snippet badge(card)}
     {#if counts.get(card.id)}
       <span class="count" title="Writing sessions">{counts.get(card.id)}</span>

@@ -126,7 +126,7 @@
   <label class="toggle"><input type="checkbox" bind:checked={hideNames} /> Hide names</label>
 </div>
 
-<div class="board" class:column-mode={mode.kind === 'column'}>
+<div class="board" class:column-mode={mode.kind === 'column'} class:row-mode={mode.kind === 'row'}>
   {#each rowsShown as r (r)}
     <div class="board-row" class:fool-row={r === 0}>
       {#if r !== 0}<h3 class="row-name">{ROWS[r - 1].name}</h3>{/if}
@@ -200,9 +200,11 @@
   .toggle { display: flex; gap: 0.4rem; align-items: center; }
   .toggle input { width: 1.2rem; height: 1.2rem; }
 
-  .board { display: grid; gap: 0.5rem; max-width: 1000px; margin: 0 auto; touch-action: none; }
+  .board { display: grid; gap: 0.5rem; max-width: 1000px; margin: 0 auto; }
+  /* Row mode: one row of slots plus the tray should fit on screen. */
+  .board.row-mode { max-width: clamp(380px, calc(3.78 * (100vh - 470px) + 48px), 1000px); }
   .row-name { font-size: 0.8rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 0.3rem 0; }
-  .slots { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.5rem; }
+  .slots { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0.5rem; }
   .slots.single { grid-template-columns: minmax(0, calc((100% - 3rem) / 7)); justify-content: center; }
   .column-mode .board-row { text-align: center; }
   .slot {
@@ -223,17 +225,24 @@
   .status { min-height: 1.5rem; text-align: center; color: var(--muted); margin: 0.75rem 0; }
 
   .tray {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    display: flex;
     gap: 0.6rem;
+    overflow-x: auto;
     max-width: 1000px;
     margin: 0 auto;
     padding: 0.75rem;
-    border-radius: 12px;
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+    border-radius: 12px 12px 0 0;
     background: var(--surface);
     border: 1px solid var(--line);
+    box-shadow: 0 -4px 16px rgb(0 0 0 / 0.08);
   }
   .tray-card {
+    flex: none;
+    width: 72px;
     padding: 0;
     min-height: 0;
     border: 2px solid transparent;

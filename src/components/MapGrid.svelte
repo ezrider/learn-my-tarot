@@ -10,12 +10,14 @@
     tint,
     showNames = true,
     label = 'Map of the Journey',
+    fit = false,
   }: {
     onSelect?: (id: number) => void
     badge?: Snippet<[Card]>
     tint?: (card: Card) => number | undefined
     showNames?: boolean
     label?: string
+    fit?: boolean
   } = $props()
 
   const fool = getCard(0)
@@ -36,7 +38,7 @@
   </button>
 {/snippet}
 
-<section class="map" aria-label={label}>
+<section class="map" class:fit aria-label={label}>
   <div class="fool">{@render tile(fool)}</div>
   {#each ROWS as r (r.row)}
     <div class="row">
@@ -57,6 +59,10 @@
     max-width: 1100px;
     margin: 0 auto;
   }
+  /* Fit the whole map in the viewport height: 4 card rows (~1.85 × width each) plus labels. */
+  .map.fit { max-width: clamp(460px, calc(0.946 * (100vh - 390px) + 58px), 1100px); }
+  .map.fit .name { font-size: 0.68rem; line-height: 1.15; min-height: 2.3em; }
+  .map.fit .row-name { margin: 0.2rem 0; font-size: 0.75rem; }
   .fool {
     width: calc((100% - 6 * 0.6rem) / 7);
     margin: 0 auto;
@@ -71,11 +77,12 @@
   }
   .cards {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 0.6rem;
   }
   .tile {
     position: relative;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
